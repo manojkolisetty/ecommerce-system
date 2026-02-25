@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 2
+      author: order-service
+      changes:
+        - loadData:
+            tableName: orders
+            file: db/changelog/csv/orders.csv
+            separator: ","
+            columns:
+              - column:
+                  name: order_id
+                  type: NUMERIC
+              - column:
+                  name: product_id
+                  type: NUMERIC
+              - column:
+                  name: product_name
+                  type: STRING
+              - column:
+                  name: quantity
+                  type: NUMERIC
+              - column:
+                  name: status
+                  type: STRING
+              - column:
+                  name: order_date
+                  type: DATE
+
+  - changeSet:
+      id: 3
+      author: order-service
+      changes:
+        - sql:
+            sql: ALTER TABLE orders ALTER COLUMN order_id RESTART WITH 11
+

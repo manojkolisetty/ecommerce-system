@@ -1,0 +1,6 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/01-create-orders-table.yaml
+  - include:
+      file: db/changelog/02-load-orders-data.yaml
+

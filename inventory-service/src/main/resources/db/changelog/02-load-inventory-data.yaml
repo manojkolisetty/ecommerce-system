@@ -1,0 +1,26 @@
+databaseChangeLog:
+  - changeSet:
+      id: 2
+      author: inventory-service
+      changes:
+        - loadData:
+            tableName: inventory
+            file: db/changelog/csv/inventory.csv
+            separator: ","
+            columns:
+              - column:
+                  name: batch_id
+                  type: NUMERIC
+              - column:
+                  name: product_id
+                  type: NUMERIC
+              - column:
+                  name: product_name
+                  type: STRING
+              - column:
+                  name: quantity
+                  type: NUMERIC
+              - column:
+                  name: expiry_date
+                  type: DATE
+
